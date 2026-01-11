@@ -1,0 +1,67 @@
+﻿@using First_Project.ViewModel
+@model CoursewithInstructorandDepartmentViewModel
+
+@{
+    ViewData["Title"] = "Add Course";
+    Layout = "_MyLayout";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
+            <h2 class="mb-0">Add New Course</h2>
+        </div>
+
+        <div class="card-body p-4">
+       
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <form asp-action="SaveAdd" asp-controller="Course" method="post">
+           
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-semibold"></label>
+                    <input asp-for="Name" class="form-control" placeholder="Enter Course Name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+               
+                <div class="mb-3">
+                    <label asp-for="Degree" class="form-label fw-semibold"></label>
+                    <input asp-for="Degree" class="form-control" placeholder="Enter Degree (50–100)" />
+                    <span asp-validation-for="Degree" class="text-danger"></span>
+                </div>
+
+              
+                <div class="mb-3">
+                    <label asp-for="Mindegree" class="form-label fw-semibold"></label>
+                    <input asp-for="Mindegree" class="form-control" placeholder="Enter Min Degree" />
+                    <span asp-validation-for="Mindegree" class="text-danger"></span>
+                </div>
+
+          
+                <div class="mb-3">
+                    <label asp-for="Hours" class="form-label fw-semibold"></label>
+                    <input asp-for="Hours" class="form-control" placeholder="Enter Course Hours (3)" />
+                    <span asp-validation-for="Hours" class="text-danger"></span>
+                </div>
+
+         
+                <div class="mb-3">
+                    <label asp-for="DepartmentID" class="form-label fw-semibold"></label>
+                    <select asp-for="DepartmentID" asp-items="@(new SelectList(Model.departmentsList, "Id", "Name"))" class="form-select">
+                        <option value="">-- Select Department --</option>
+                    </select>
+                    <span asp-validation-for="DepartmentID" class="text-danger"></span>
+                </div>
+
+        
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <a asp-action="ShowAll" asp-controller="Course" class="btn btn-secondary">⬅️ Back</a>
+                    <button type="submit" class="btn btn-primary px-4">💾 Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+

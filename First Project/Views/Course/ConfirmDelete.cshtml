@@ -1,0 +1,13 @@
+﻿@model Course
+@{
+    ViewData["Title"] = "ConfirmDelete";
+    Layout = "_MyLayout";
+}
+
+<h1>ConfirmDelete</h1>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <a asp-action="ShowAll" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-danger">Delete</button>
+</form>

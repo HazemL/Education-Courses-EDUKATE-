@@ -1,0 +1,120 @@
+﻿@model List<Course>
+
+@{
+    ViewData["Title"] = "Our Courses";
+    Layout = "_MyLayout";
+}
+
+
+<div class="jumbotron jumbotron-fluid page-header position-relative overlay-bottom" style="margin-bottom: 90px;">
+    <div class="container text-center py-5">
+        <h1 class="text-white display-1">Courses</h1>
+        <div class="d-inline-flex text-white mb-5">
+            <p class="m-0 text-uppercase"><a class="text-white" href="">Home</a></p>
+            <i class="fa fa-angle-double-right pt-1 px-3"></i>
+            <p class="m-0 text-uppercase">Courses</p>
+        </div>
+        <div class="mx-auto mb-5" style="width: 100%; max-width: 600px;">
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <button class="btn btn-outline-light bg-white text-body px-4 dropdown-toggle" type="button" data-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false">
+                        Courses
+                    </button>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="#">Courses 1</a>
+                        <a class="dropdown-item" href="#">Courses 2</a>
+                        <a class="dropdown-item" href="#">Courses 3</a>
+                    </div>
+                </div>
+                <input type="text" class="form-control border-light" style="padding: 30px 25px;" placeholder="Keyword">
+                <div class="input-group-append">
+                    <button class="btn btn-secondary px-4 px-lg-5">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Courses Start -->
+<div class="container-fluid px-0 py-5">
+    <div class="row mx-0 justify-content-center pt-5">
+        <div class="col-lg-6 text-center">
+            <div class="section-title position-relative mb-4">
+                @* <h6 class="d-inline-block position-relative text-secondary text-uppercase pb-2">Our Courses</h6> *@
+                <h1 class="display-5 fw-bold">Checkout New Releases Of Our Courses</h1>
+            </div>
+
+            <a asp-action="Add" asp-controller="Course"
+               class="btn btn-gradient d-inline-flex align-items-center gap-2 px-4 py-3 mt-3">
+                <i class="bi bi-plus-circle fs-5"></i>
+                <span class="fw-semibold fs-6">Add New Course</span>
+            </a>
+
+            <style>
+                .btn-gradient {
+                    background: linear-gradient(90deg, #007bff, #00c6ff);
+                    color: #fff;
+                    border: none;
+                    border-radius: 50px;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+                }
+
+                    .btn-gradient:hover {
+                        background: linear-gradient(90deg, #0056b3, #00a3e0);
+                        box-shadow: 0 6px 14px rgba(0, 123, 255, 0.6);
+                        transform: translateY(-2px);
+                        color: #fff;
+                    }
+            </style>
+        </div>
+    </div>
+   
+
+    <div class="row g-4 justify-content-center px-5 mt-4">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var course in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="card shadow-lg border-0 rounded-4 overflow-hidden h-100">
+                        <img class="img-fluid" src="~/assets/img/courses-@(course.Id % 6 + 1).jpg" alt="@course.Name" />
+                        <div class="card-body bg-light">
+                            <h4 class="text-primary text-center fw-bold mb-3">@course.Name</h4>
+                            <p class="text-center text-muted mb-1">
+                                <i class="fa fa-building me-2"></i>@course.Department?.Name
+                            </p>
+                            <p class="text-center text-warning mb-3">
+                                <i class="fa fa-star me-1"></i>4.5 <small class="text-muted">(250)</small>
+                            </p>
+
+                            <!-- ✅ أزرار الأكشن -->
+                            <div class="d-flex justify-content-center gap-2 mt-3">
+                                <a asp-action="Details" asp-controller="Course" asp-route-id="@course.Id"
+                                   class="btn btn-outline-primary btn-sm px-3 fw-semibold">
+                                    <i class="bi bi-eye"></i> Details
+                                </a>
+                                <a asp-action="Edit" asp-controller="Course" asp-route-id="@course.Id"
+                                   class="btn btn-outline-success btn-sm px-3 fw-semibold">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+                                <a asp-action="Delete" asp-controller="Course" asp-route-id="@course.Id"
+                                  
+                                   class="btn btn-outline-danger btn-sm px-3 fw-semibold">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="text-center text-muted py-5">
+                <h5>No Courses Found</h5>
+            </div>
+        }
+    </div>
+</div>
+<!-- Courses End -->

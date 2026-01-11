@@ -1,0 +1,53 @@
+﻿@using First_Project.ViewModel
+@model TraineeNAmeAndCoursesAndHisDegreeViewModel
+
+@{
+    ViewData["Title"] = "Trainee Results";
+    Layout = "_MyLayout";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg rounded-4 border-0">
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
+            <h2 class="mb-0">Results for <span class="fw-bold">@ViewBag.CourseName</span></h2>
+        </div>
+
+        <div class="card-body">
+            @if (Model.coursesList == null || Model.coursesList.Count == 0)
+            {
+                <div class="alert alert-warning text-center fs-5 mt-3">
+                    No trainees found for this course.
+                </div>
+            }
+            else
+            {
+                <table class="table table-bordered table-hover text-center align-middle mt-3">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Trainee Name</th>
+                            <th>Degree</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.coursesList)
+                        {
+                            string color = item.Degree >= 60 ? "table-success" : "table-danger";
+                            string status = item.Degree >= 60 ? "✅ Pass" : "❌ Fail";
+
+                            <tr class="@color">
+                                <td class="fw-semibold">@item.Name</td>
+                                <td>@item.Degree</td>
+                                <td class="fw-bold">@status</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+

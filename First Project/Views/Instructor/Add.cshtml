@@ -1,0 +1,109 @@
+﻿@using First_Project.ViewModel
+@model InstructorWithDepartmentesAndCoursesViewModel
+@{
+    ViewData["Title"] = "Add Instructor";
+    Layout = "_MyLayout";
+}
+
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
+            <h2 class="mb-0">Add New Instructor</h2>
+        </div>
+
+        <div class="card-body p-4">
+            <form method="post" asp-action="SaveAdd" asp-controller="Instructor" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+
+                <div class="mb-3">
+                    <label for="Name" class="form-label fw-semibold">Name</label>
+                    <input name="Name" id="Name" value="@Model?.Name" type="text" class="form-control" placeholder="Enter instructor name" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Image" class="form-label fw-semibold">Image</label>
+                    <input name="ImageFile" id="ImageFile" type="file" class="form-control" />
+
+
+                </div>
+
+                <div class="mb-3">
+                    <label for="Salary" class="form-label fw-semibold">Salary</label>
+                    <input name="Salary" id="Salary" value="@Model?.Salary" type="number" class="form-control" placeholder="Enter salary amount" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Address" class="form-label fw-semibold">Address</label>
+                    <input name="Address" id="Address" value="@Model?.Address" type="text" class="form-control" placeholder="Enter address" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="DepartmentID" class="form-label fw-semibold">Department</label>
+                    <label>Department</label>
+                    <select id="DepartmentID" name="DepartmentID" class="form-control">
+                        <option value="">--Departments--</option>
+                        @foreach (var dep in Model.departmentsList)
+                        {
+                            <option value="@dep.Id">@dep.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="CourseID" class="form-label fw-semibold">Course</label>
+                    <select id="CourseID" name="CourseID" class="form-control">
+                        <option value="">-- Courses --</option>
+                        @foreach (var course in Model.CoursesList)
+                        {
+                            <option value="@course.Id">@course.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <a asp-action="ShowAll" asp-controller="Instructor" class="btn btn-secondary">
+                        ⬅️ Back to Instructors
+                    </a>
+                    <button type="submit" class="btn btn-primary px-4">
+                        💾 Create
+                    </button>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script>
+        $("#DepartmentID").change(function () {
+            var deptId = $(this).val();
+
+
+            $("#CourseID").empty();
+            $("#CourseID").append('<option value="">-- choose Course --</option>');
+
+            if (deptId) {
+                $.ajax({
+                    url: '/Instructor/GetCoursesByDepartmentId',
+                    type: 'GET',
+                    data: { departmentId: deptId },
+                    success: function (courses) {
+                        $.each(courses, function (i, course) {
+                            $("#CourseID").append(
+                                $('<option></option>').val(course.id).text(course.name)
+                            );
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+}
+
+
+

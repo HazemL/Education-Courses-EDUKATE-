@@ -1,0 +1,74 @@
+﻿@model Instructor
+
+@{
+    ViewData["Title"] = "Instructor Details";
+    Layout = "_MyLayout";
+}
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container py-5">
+
+    <!-- العنوان -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">👨‍🏫 Instructor Details</h2>
+        <p class="text-secondary">View full information about this instructor</p>
+    </div>
+
+    <!-- الكارت -->
+    <div class="card shadow-sm border-0 rounded-4 mx-auto" style="max-width: 700px;">
+        <div class="card-body p-4">
+
+            <!-- الصورة -->
+            <div class="text-center mb-4">
+                <img src="~/images/@Model.Image"
+                     alt="@Model.Name"
+                     width="180"
+                     height="180"
+                     class="rounded-circle border border-3 border-primary-subtle shadow-sm" />
+                <h4 class="mt-3 fw-semibold text-dark">@Model.Name</h4>
+            </div>
+
+            <!-- الجدول -->
+            <div class="p-3 border rounded-4 shadow-sm bg-white">
+                <table class="table table-borderless mb-0 align-middle">
+                    <tbody>
+                        <tr>
+                            <th class="text-primary w-25">🆔 ID</th>
+                            <td>@Model.Id</td>
+                        </tr>
+                        <tr>
+                            <th class="text-primary">💰 Salary</th>
+                            <td>@Model.Salary</td>
+                        </tr>
+                        <tr>
+                            <th class="text-primary">🏠 Address</th>
+                            <td>@Model.Address</td>
+                        </tr>
+                        <tr>
+                            <th class="text-primary">🏢 Department</th>
+                            <td>@Model.Department?.Name </td>
+                        </tr>
+                        <tr>
+                            <th class="text-primary">📘 Course</th>
+                            <td>@Model.Course?.Name </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- زر العودة -->
+            <div class="text-center mt-4">
+                <a asp-action="ShowAll" class="btn btn-outline-primary fw-semibold shadow-sm px-4">
+                    ⬅ Back to List
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
